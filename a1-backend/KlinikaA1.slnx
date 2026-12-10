@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="KlinikaA1.Api/KlinikaA1.Api.csproj" />
+  <Project Path="KlinikaA1.DataAccess/KlinikaA1.DataAccess.csproj" />
+  <Project Path="KlinikaA1.Domain/KlinikaA1.Domain.csproj" />
+  <Project Path="KlinikaA1.Services.Interfaces/KlinikaA1.Services.Interfaces.csproj" />
+  <Project Path="KlinikaA1.Services/KlinikaA1.Services.csproj" />
+</Solution>

@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Editori i sistem
+.idea/
+.vscode/
+.DS_Store
+
+# Lokalna podešavanja (tajne nikad u repo)
+.env
+.env.*
+appsettings.*.local.json
+
+# Keš alata
+.impeccable/

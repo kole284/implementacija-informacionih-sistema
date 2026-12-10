@@ -1,0 +1,6 @@
+@KlinikaA1.Api_HostAddress = http://localhost:5152
+
+GET {{KlinikaA1.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,58 @@
+# Lokalna infrastruktura za razvoj (varijanta C).
+# Pokretanje:  docker compose up -d
+# Gasenje:     docker compose down        (podaci ostaju u volume-ima)
+# Brisanje:    docker compose down -v     (brise i podatke)
+
+services:
+  # Baza A1 - operativna baza aplikacije za korisnike (sifarnici, zakazivanja)
+  db-a1:
+    image: postgres:17
+    container_name: iis-db-a1
+    environment:
+      POSTGRES_DB: iis_a1
+      POSTGRES_USER: iis
+      POSTGRES_PASSWORD: iis_dev_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-a1-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iis -d iis_a1"]
+      interval: 5s
+      retries: 10
+
+  # Baza A2 - baza portala za izvestavanje, sema prilagodjena izvestajima
+  db-a2:
+    image: postgres:17
+    container_name: iis-db-a2
+    environment:
+      POSTGRES_DB: iis_a2
+      POSTGRES_USER: iis
+      POSTGRES_PASSWORD: iis_dev_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-a2-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iis -d iis_a2"]
+      interval: 5s
+      retries: 10
+
+  # Redis - kes (A1) i message queue (Redis Streams) izmedju API-ja, worker-a i A2
+  redis:
+    image: redis:8
+    container_name: iis-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db-a1-data:
+  db-a2-data:
+  redis-data:
