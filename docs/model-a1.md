@@ -197,6 +197,10 @@ stateDiagram-v2
     Otkazano --> [*]
 ```
 
+![Dijagram prelaza stanja: Zakazivanje](dijagrami/stanja-zakazivanje.png)
+
+Izvor: [stanja-zakazivanje.drawio](dijagrami/stanja-zakazivanje.drawio)
+
 Objašnjenje odluka:
 - **`UObradi` se ne može menjati ni otkazati.** Zakazivanje je još na queue-u i worker ga nije
   proverio. Korisnik preko Read-a vidi „u obradi“ i čeka ishod (obično delić sekunde).
@@ -223,6 +227,10 @@ stateDiagram-v2
     Pasivan --> Aktivan : Aktiviraj
     Pasivan --> Pasivan : Update
 ```
+
+![Dijagram prelaza stanja: šifarnik](dijagrami/stanja-sifarnik.png)
+
+Izvor: [stanja-sifarnik.drawio](dijagrami/stanja-sifarnik.drawio)
 
 Pasivizacija ne dira postojeća zakazivanja (zahtev: „postojeće transakcije ostaju važeće“), ali se
 pasivan objekat više ne nudi u Search/Create. Nema završnog stanja jer nema brisanja.
