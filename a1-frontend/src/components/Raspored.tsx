@@ -2,9 +2,12 @@ import { datumDan, lokalniDan, rsd, sat } from '../vreme'
 
 type Stavka = { uslugaId: number; usluga: string; lekar: string; pocetak: string; kraj: string; cenaRsd: number }
 
+const trajanje = (min: number) =>
+  min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}` : `${min} min`
+
 /**
- * „Vaš dan“: paket prikazan kao vremenska traka dolaska – usluge po redu,
- * sa pauzama između njih. Ovo je centralni element obe stranice za pacijenta.
+ * „Vaš dan“: paket kao vertikalna vremenska osa dolaska. Svaki termin je crvena tačka na osi,
+ * a deo ose do sledeće tačke nosi pauzu između termina. Koristi se u čarobnjaku i na „Moje zakazivanje“.
  */
 export function Raspored({ stavke, ukloni, prazno }: {
   stavke: Stavka[]
@@ -12,43 +15,45 @@ export function Raspored({ stavke, ukloni, prazno }: {
   prazno?: string
 }) {
   if (stavke.length === 0)
-    return <p className="py-6 text-muted">{prazno ?? 'Još niste izabrali nijednu uslugu.'}</p>
+    return <p className="py-4 text-muted">{prazno ?? 'Još niste izabrali nijednu uslugu.'}</p>
 
   const poRedu = [...stavke].sort((a, b) => Date.parse(a.pocetak) - Date.parse(b.pocetak))
   const dani = [...new Set(poRedu.map((s) => lokalniDan(s.pocetak)))]
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {dani.map((dan) => {
         const tog = poRedu.filter((s) => lokalniDan(s.pocetak) === dan)
         return (
           <div key={dan}>
-            <p className="font-display text-lg font-bold first-letter:uppercase">{datumDan(tog[0].pocetak)}</p>
-            <ol className="mt-2">
+            <p className="font-display text-lg first-letter:uppercase [font-stretch:85%]">{datumDan(tog[0].pocetak)}</p>
+            <ol className="mt-3">
               {tog.map((s, i) => {
-                const pauza = i > 0 ? Math.round((Date.parse(s.pocetak) - Date.parse(tog[i - 1].kraj)) / 60_000) : null
+                const sledeca = tog[i + 1]
+                const pauza = sledeca ? Math.round((Date.parse(sledeca.pocetak) - Date.parse(s.kraj)) / 60_000) : null
                 return (
-                  <li key={s.uslugaId}>
-                    {pauza !== null && (
-                      <p className="ml-[4.25rem] border-l-2 border-dashed border-line py-1.5 pl-4 text-sm text-muted">
-                        pauza {pauza >= 60 ? `${Math.floor(pauza / 60)} h ${pauza % 60 ? `${pauza % 60} min` : ''}` : `${pauza} min`}
-                      </p>
-                    )}
-                    <div className="grid grid-cols-[3.5rem_1fr_auto] items-start gap-x-3">
-                      <span className="pt-0.5 text-right font-display text-lg font-bold tabular-nums">{sat(s.pocetak)}</span>
-                      <div className="border-l-4 border-accent pl-3">
-                        <p className="font-bold leading-snug">{s.usluga}</p>
-                        <p className="text-sm text-muted">{s.lekar} · do {sat(s.kraj)}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="tabular-nums">{rsd(s.cenaRsd)}</p>
-                        {ukloni && (
-                          <button type="button" onClick={() => ukloni(s.uslugaId)}
-                            className="text-sm text-muted underline hover:text-danger">
-                            Ukloni
-                          </button>
-                        )}
-                      </div>
+                  <li key={s.uslugaId} className="grid grid-cols-[3.25rem_1rem_1fr_auto] gap-x-3">
+                    <span className="pt-px text-right font-display text-lg leading-6 tabular-nums">{sat(s.pocetak)}</span>
+                    {/* Osa: tačka termina i linija do sledećeg */}
+                    <span className="relative flex justify-center" aria-hidden>
+                      <span className="relative z-10 mt-1.5 size-3 rounded-full border-2 border-accent bg-mist" />
+                      {sledeca && <span className="absolute top-5 -bottom-1.5 w-px bg-line-strong" />}
+                    </span>
+                    <div className={sledeca ? 'pb-2' : ''}>
+                      <p className="leading-6 font-bold">{s.usluga}</p>
+                      <p className="text-sm text-muted">{s.lekar} · do {sat(s.kraj)}</p>
+                      {pauza !== null && (
+                        <p className="py-3 text-sm text-muted">pauza {trajanje(pauza)}</p>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <p className="leading-6 tabular-nums">{rsd(s.cenaRsd)}</p>
+                      {ukloni && (
+                        <button type="button" onClick={() => ukloni(s.uslugaId)}
+                          className="text-sm text-muted underline underline-offset-2 hover:text-danger">
+                          Ukloni
+                        </button>
+                      )}
                     </div>
                   </li>
                 )

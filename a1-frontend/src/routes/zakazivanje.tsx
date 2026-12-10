@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ApiGreska } from '../api/klijent'
 import { ponuda, sifarnik, zakazivanja } from '../api/servisi'
 import type { OsiguranjeDto, Pacijent, ValutaDto } from '../api/modeli'
-import { IzborStavki, MIN_STAVKI, type Izabrana } from '../components/IzborStavki'
+import { IzborStavki, MAX_STAVKI, MIN_STAVKI, type Izabrana } from '../components/IzborStavki'
 import { Raspored } from '../components/Raspored'
 import { rsd } from '../vreme'
 
@@ -80,23 +80,28 @@ function Zakazivanje() {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
       <div>
-        <h1 className="text-3xl font-bold sm:text-4xl">Zakažite paket pregleda</h1>
+        <h1 className="text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.95] font-light tracking-[-0.02em] [font-stretch:75%]">
+          Složite svoj paket
+        </h1>
 
-        <ol className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-b border-line pb-3" aria-label="Koraci">
+        {/* Koraci kao traka napretka: popunjen deo je ono što je završeno */}
+        <ol className="mt-8 grid grid-cols-3 gap-2" aria-label="Koraci">
           {koraci.map((k, i) => (
             <li key={k} aria-current={i === korak ? 'step' : undefined}>
               <button type="button" disabled={i > korak && !moze.slice(0, i).every(Boolean)}
                 onClick={() => setKorak(i)}
-                className={`flex items-center gap-2 disabled:cursor-not-allowed ${i === korak ? 'font-bold text-ink' : 'text-muted hover:text-ink disabled:hover:text-muted'}`}>
-                <span className={`grid size-7 place-items-center rounded-full text-sm ${i === korak ? 'bg-accent-fill text-white'
-                  : i < korak ? 'bg-accent-soft text-accent' : 'border border-line'}`}>{i + 1}</span>
-                {k}
+                className={`group block w-full text-left disabled:cursor-not-allowed ${i === korak ? 'text-ink' : 'text-muted hover:text-ink disabled:hover:text-muted'}`}>
+                <span className={`block h-1 rounded-full transition-colors ${i <= korak ? 'bg-accent' : 'bg-line'}`} />
+                <span className="mt-2 flex items-baseline gap-2 text-sm sm:text-base">
+                  <span className="tabular-nums">{i + 1}</span>
+                  <span className={i === korak ? 'font-bold' : ''}>{k}</span>
+                </span>
               </button>
             </li>
           ))}
         </ol>
 
-        <div className="mt-6">
+        <div className="mt-8">
           {korak === 0 && (
             <>
               <IzborStavki usluge={usluge} izabrane={stavke} promeni={setStavke} />
@@ -159,16 +164,16 @@ function Zakazivanje() {
         <div className="mt-8 flex gap-3">
           {korak > 0 && (
             <button type="button" onClick={() => setKorak(korak - 1)}
-              className="rounded-md border border-line px-4 py-2.5 hover:border-ink">Nazad</button>
+              className="rounded-full border border-line-strong px-5 py-2.5 hover:border-ink">Nazad</button>
           )}
           {korak < 2 ? (
             <button type="button" disabled={!moze[korak]} onClick={() => setKorak(korak + 1)}
-              className="rounded-md bg-accent-fill px-5 py-2.5 font-bold text-white hover:bg-accent-press disabled:bg-line disabled:text-muted">
+              className="rounded-full bg-accent-fill px-6 py-2.5 font-bold text-white hover:bg-accent-press disabled:bg-line disabled:text-muted">
               Dalje
             </button>
           ) : (
             <button type="button" disabled={!moze[2] || salje} onClick={posalji}
-              className="rounded-md bg-accent-fill px-5 py-2.5 font-bold text-white hover:bg-accent-press disabled:opacity-50">
+              className="rounded-full bg-accent-fill px-6 py-2.5 font-bold text-white hover:bg-accent-press disabled:opacity-50">
               {salje ? 'Šaljem…' : 'Zakaži paket'}
             </button>
           )}
@@ -178,9 +183,12 @@ function Zakazivanje() {
         )}
       </div>
 
-      <aside className="self-start lg:sticky lg:top-6">
-        <h2 className="text-xl font-bold">Vaš dan u klinici</h2>
-        <div className="mt-3 border-t border-line pt-4">
+      <aside className="self-start rounded-2xl border border-line bg-paper p-5 lg:sticky lg:top-6">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-2xl font-normal [font-stretch:80%]">Vaš dan u klinici</h2>
+          <span className="text-sm text-muted tabular-nums">{stavke.length} od {MAX_STAVKI}</span>
+        </div>
+        <div className="mt-4 border-t border-line pt-4">
           <Raspored stavke={stavke} ukloni={korak === 0 ? (id) => setStavke(stavke.filter((s) => s.uslugaId !== id)) : undefined} />
         </div>
         {stavke.length > 0 && (
@@ -189,7 +197,8 @@ function Zakazivanje() {
             {osiguranje && (
               <div className="flex justify-between text-ok"><dt>{osiguranje.naziv} (−{osiguranje.procenatPokrica}%)</dt><dd>−{rsd(popust)}</dd></div>
             )}
-            <div className="flex justify-between pt-1 text-lg font-bold"><dt>Okvirno</dt><dd>{rsd(osnovica - popust)}</dd></div>
+            <div className="flex items-baseline justify-between pt-2"><dt className="font-bold">Okvirno</dt>
+              <dd className="font-display text-3xl [font-stretch:80%]">{rsd(osnovica - popust)}</dd></div>
             <p className="pt-1 text-sm text-muted">Promo-popust i iznos u valuti dobijate u potvrdi.</p>
           </dl>
         )}

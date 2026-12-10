@@ -54,14 +54,18 @@ export function IzborStavki({ usluge, izabrane, promeni, pocetniDatum }: {
           <legend className="mb-2 font-bold">
             {izabrane.length === 0 ? 'Izaberite prvu uslugu' : 'Dodajte još jednu uslugu'}
           </legend>
-          <div className="flex flex-wrap gap-2">
+          {/* Mreža pločica razdvojenih tankim linijama (gap-px na obojenoj podlozi) */}
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-3">
             {preostale.map((u) => (
               <button key={u.id} type="button" aria-pressed={uslugaId === u.id}
                 onClick={() => setUslugaId(uslugaId === u.id ? null : u.id)}
-                className={`rounded-md border px-3 py-2 text-left ${uslugaId === u.id
-                  ? 'border-accent bg-accent-soft' : 'border-line bg-paper hover:border-ink'}`}>
-                <span className="block font-bold">{u.naziv}</span>
-                <span className="text-sm text-muted">{u.trajanjeMin} min · {rsd(u.cenaRsd)}</span>
+                className={`flex items-baseline justify-between gap-3 px-4 py-3.5 text-left ${uslugaId === u.id
+                  ? 'bg-accent-soft text-ink' : 'bg-mist hover:bg-paper'}`}>
+                <span>
+                  <span className={`block font-bold ${uslugaId === u.id ? 'text-accent' : ''}`}>{u.naziv}</span>
+                  <span className="text-sm text-muted">{u.trajanjeMin} min</span>
+                </span>
+                <span className="shrink-0 text-sm tabular-nums">{rsd(u.cenaRsd)}</span>
               </button>
             ))}
           </div>
@@ -99,7 +103,7 @@ function SlobodniTermini({ usluga, datum, izabrane, izaberi }: {
   const termini = lekar.termini.filter((t) => !kolidira(t, izabrane))
 
   return (
-    <div className="rounded-md border border-line bg-paper p-4">
+    <div className="rounded-xl border border-line bg-paper p-5">
       <p className="font-bold">{usluga.naziv}: izaberite lekara i vreme</p>
       {lekari.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Lekar">
@@ -123,7 +127,7 @@ function SlobodniTermini({ usluga, datum, izabrane, izaberi }: {
                 uslugaId: usluga.id, usluga: usluga.naziv, cenaRsd: usluga.cenaRsd,
                 lekarId: lekar.lekarId, lekar: lekar.lekar, pocetak: t.pocetak, kraj: t.kraj,
               })}
-              className="rounded border border-line py-1.5 tabular-nums hover:border-accent hover:bg-accent-soft">
+              className="rounded-full border border-line-strong py-1.5 tabular-nums hover:border-accent hover:bg-accent-soft hover:text-accent">
               {sat(t.pocetak)}
             </button>
           ))}
