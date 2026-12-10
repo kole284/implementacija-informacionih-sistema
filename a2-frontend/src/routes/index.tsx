@@ -158,7 +158,7 @@ function Segment({ naziv, opcije, vrednost, promeni }: {
 function Legenda({ boja, naziv }: { boja: string; naziv: string }) {
   return (
     <span className="flex items-center gap-1.5">
-      <span className="size-2.5 rounded-sm" style={{ background: boja }} aria-hidden />{naziv}
+      <span className="h-0.5 w-4 rounded" style={{ background: boja }} aria-hidden />{naziv}
     </span>
   )
 }

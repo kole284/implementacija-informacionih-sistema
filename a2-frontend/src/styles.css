@@ -33,9 +33,9 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; letter-spacing
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Jedini animirani trenutak: stubić dana koji je upravo promenjen novim događajem iz A1 */
-@keyframes stub-nov {
-  0%, 60% { filter: brightness(1.25) drop-shadow(0 0 6px var(--color-serija-aktivno)); }
+/* Jedini animirani trenutak: tačke dana koji je upravo promenjen novim događajem iz A1 */
+@keyframes dan-nov {
+  0%, 60% { filter: brightness(1.25) drop-shadow(0 0 5px var(--color-serija-aktivno)); }
   100% { filter: none; }
 }
-.stub-nov { animation: stub-nov 2.4s ease-out; }
+.dan-nov { animation: dan-nov 2.4s ease-out; }

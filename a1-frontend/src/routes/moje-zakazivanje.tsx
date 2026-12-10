@@ -5,6 +5,7 @@ import { ponuda, zakazivanja } from '../api/servisi'
 import type { PonudaUsluge, Zakazivanje } from '../api/modeli'
 import { IzborStavki, MIN_STAVKI, type Izabrana } from '../components/IzborStavki'
 import { Raspored } from '../components/Raspored'
+import { QrKod } from '../components/QrKod'
 import { Status } from '../components/Status'
 import { datumDan, iznos, lokalniDan, rsd, sat } from '../vreme'
 
@@ -87,6 +88,7 @@ function Detalji({ kod, email, novo }: { kod: string; email: string; novo: boole
           <Status status={z.status} />
         </div>
         <Poruka z={z} novo={novo} email={email} />
+        {z.status === 'Aktivno' && <div className="mt-6"><QrKod kod={z.kodRezervacije} /></div>}
 
         {rezim === 'izmena' ? (
           <Izmena z={z} email={email} gotovo={(novo) => { if (novo) setZ(novo); setRezim('pregled') }} />
