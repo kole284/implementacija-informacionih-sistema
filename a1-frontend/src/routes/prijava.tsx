@@ -62,7 +62,6 @@ function Prijava() {
           {salje ? 'Prijavljujem…' : 'Prijavi se'}
         </button>
       </form>
-      <p className="mt-4 text-sm text-muted">Pacijentima nalog ne treba: svoje zakazivanje otvaraju kodom rezervacije i email adresom.</p>
     </div>
   )
 }
