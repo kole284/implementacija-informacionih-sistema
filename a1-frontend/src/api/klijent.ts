@@ -1,5 +1,8 @@
 export const API = 'http://localhost:5152/api'
 
+/** Portal za izveštaje (A2) – posebna aplikacija, ovde samo link za administratora. */
+export const A2_URL: string = import.meta.env.VITE_A2_URL ?? 'http://localhost:3001'
+
 /** Greška sa porukom iz ProblemDetails odgovora backenda (detail ili validacione greške). */
 export class ApiGreska extends Error {
   constructor(public status: number, poruka: string, public polja: Record<string, string[]> = {}) {

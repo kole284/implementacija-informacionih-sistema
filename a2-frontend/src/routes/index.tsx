@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { ucitajIzvestaj, type Grupisanje, type Izvestaj } from '../api'
+import { A1_ADMIN_URL, ucitajIzvestaj, type Grupisanje, type Izvestaj } from '../api'
 import { Grafikon } from '../Grafikon'
 import { useOsvezavanja, type StanjeVeze } from '../osvezavanja'
 import { danas, danUNedelji, kratko, pomeri, rsd, sat } from '../vreme'
@@ -68,7 +68,12 @@ function Portal() {
             </svg>
             Izveštaji klinike Vračar
           </p>
-          <Veza stanje={veza} osvezeno={osvezeno} />
+          <div className="flex items-center gap-6">
+            <Veza stanje={veza} osvezeno={osvezeno} />
+            <a href={A1_ADMIN_URL} className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+              Administracija
+            </a>
+          </div>
         </div>
       </header>
 

@@ -1,5 +1,8 @@
 export const API = 'http://localhost:5252/api'
 
+/** Administracija u A1 – posebna aplikacija, ovde samo link. */
+export const A1_ADMIN_URL: string = import.meta.env.VITE_A1_ADMIN_URL ?? 'http://localhost:3000/admin'
+
 export type Grupisanje = 'DatumZakazivanja' | 'DatumTermina'
 
 export type Dan = { datum: string; zakazano: number; aktivno: number; otkazano: number; prihodRsd: number }

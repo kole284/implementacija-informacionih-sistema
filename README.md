@@ -84,6 +84,7 @@ docs/         modeli podataka A1 i A2, slučajevi korišćenja, UML dijagrami (d
 
 - [Model podataka A1](docs/model-a1.md): šifarnici, zakazivanje, poslovna pravila, statusi, outbox, keš
 - [Model podataka A2](docs/model-a2.md): read model, idempotentnost, izveštaj, SSE
+- [Priprema za odbranu](docs/odbrana.md): demonstracija, pitanja i odgovori, ograničenja
 - [Slučajevi korišćenja](docs/slucajevi-koriscenja.md)
 - [UML dijagrami](docs/dijagrami/): klase, sekvenca kreiranja, prelazi stanja
 
@@ -98,3 +99,5 @@ dotnet run --project a1-backend/KlinikaA1.Api -- --hes-lozinke "nova lozinka"
 ```
 
 U produkciji se heš zadaje promenljivom okruženja `Admin__LozinkaHes`, a ne u fajlu.
+
+A1 admin deo i A2 portal imaju link jedan ka drugom. Podrazumevane adrese su lokalne; za drugo okruženje se zadaju pri buildu: `VITE_A2_URL` u `a1-frontend` i `VITE_A1_ADMIN_URL` u `a2-frontend`.

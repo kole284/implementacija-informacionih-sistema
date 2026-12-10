@@ -1,5 +1,5 @@
 import { Link, Outlet, createFileRoute, redirect, useNavigate } from '@tanstack/react-router'
-import { ApiGreska } from '../../api/klijent'
+import { A2_URL, ApiGreska } from '../../api/klijent'
 import { prijava } from '../../api/servisi'
 import { sifarnici } from '../../admin/konfiguracija'
 
@@ -38,7 +38,12 @@ function AdminLayout() {
             </Link>
           ))}
         </nav>
-        <div className="mt-8 border-t border-line pt-4 text-sm">
+        <a href={A2_URL}
+          className="mt-6 block rounded-md px-3 py-2 text-muted hover:bg-paper hover:text-ink">
+          Izveštaji
+          <span className="block text-xs">Portal sa statistikom zakazivanja</span>
+        </a>
+        <div className="mt-6 border-t border-line pt-4 text-sm">
           <p className="text-muted">Prijavljeni ste kao <span className="font-bold text-ink">{korisnik.korisnickoIme}</span></p>
           <button type="button" onClick={odjavi} className="mt-1 text-muted underline underline-offset-2 hover:text-ink">
             Odjavi se
