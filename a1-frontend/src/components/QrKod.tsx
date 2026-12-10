@@ -9,7 +9,7 @@ export function QrKod({ kod }: { kod: string }) {
   const link = `${window.location.origin}/moje-zakazivanje?kod=${encodeURIComponent(kod)}`
   return (
     <figure className="inline-flex flex-col items-center gap-2 rounded-lg border border-line bg-paper p-3">
-      <QRCodeSVG value={link} size={128} level="M" marginSize={2} fgColor="#142a33" bgColor="#ffffff"
+      <QRCodeSVG value={link} size={128} level="M" marginSize={2} fgColor="#0d171c" bgColor="#ffffff"
         title={`QR kod rezervacije ${kod}`} />
       <figcaption className="max-w-36 text-center text-sm text-muted">
         Skenirajte da otvorite zakazivanje, uz email adresu.

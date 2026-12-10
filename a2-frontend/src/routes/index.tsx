@@ -62,7 +62,12 @@ function Portal() {
     <div className="mx-auto max-w-6xl px-5 py-8">
       <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <div>
-          <p className="font-display text-lg font-bold text-muted">Izveštaji klinike Vračar</p>
+          <p className="flex items-center gap-2 font-display text-lg font-semibold text-muted [font-stretch:80%]">
+            <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden className="text-accent">
+              <path d="M1 10h5l2-6 3 10 2.5-7 1.5 3H21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Izveštaji klinike Vračar
+          </p>
           <h1 className="mt-1 text-3xl font-bold sm:text-4xl">Custom paketi po danima</h1>
         </div>
         <Veza stanje={veza} osvezeno={osvezeno} />
@@ -146,7 +151,7 @@ function Segment({ naziv, opcije, vrednost, promeni }: {
       <div className="flex rounded-md border border-line bg-paper p-0.5">
         {opcije.map(([v, tekst]) => (
           <button key={v} role="radio" aria-checked={v === vrednost} onClick={() => promeni(v)}
-            className={`rounded px-3 py-1.5 text-sm ${v === vrednost ? 'bg-ink font-bold text-white' : 'text-muted hover:text-ink'}`}>
+            className={`rounded px-3 py-1.5 text-sm ${v === vrednost ? 'bg-ink font-bold text-mist' : 'text-muted hover:text-ink'}`}>
             {tekst}
           </button>
         ))}
@@ -172,7 +177,7 @@ function Tabela({ izvestaj, novi }: { izvestaj: Izvestaj; novi: Set<string> }) {
         <h2 className="text-xl font-bold">Po danima</h2>
         <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={sviDani} onChange={(e) => setSviDani(e.target.checked)}
-            className="accent-[var(--color-lagoon)]" />
+            className="accent-[var(--color-accent)]" />
           Prikaži i dane bez paketa
         </label>
       </div>
@@ -192,7 +197,7 @@ function Tabela({ izvestaj, novi }: { izvestaj: Izvestaj; novi: Set<string> }) {
             </thead>
             <tbody>
               {redovi.map((d) => (
-                <tr key={d.datum} className={`border-b border-line last:border-0 ${novi.has(d.datum) ? 'bg-lagoon-soft' : ''}`}>
+                <tr key={d.datum} className={`border-b border-line last:border-0 ${novi.has(d.datum) ? 'bg-accent-soft' : ''}`}>
                   <td className="px-4 py-2"><span className="inline-block w-9 text-muted">{danUNedelji(d.datum)}</span>{kratko(d.datum)}</td>
                   <td className="px-4 py-2 text-right font-bold">{d.zakazano}</td>
                   <td className="px-4 py-2 text-right">{d.aktivno}</td>

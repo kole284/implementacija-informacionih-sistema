@@ -104,7 +104,7 @@ export function Grafikon({ dani, novi }: { dani: Dan[]; novi: Set<string> }) {
 
       {h && hover !== null && (
         <div role="tooltip"
-          className="pointer-events-none absolute z-10 w-52 rounded-md border border-line bg-paper px-3 py-2 text-sm shadow-[0_6px_20px_-8px_rgb(20_42_51/0.35)]"
+          className="pointer-events-none absolute z-10 w-52 rounded-md border border-line bg-paper px-3 py-2 text-sm shadow-[0_6px_20px_-8px_rgb(0_0_0/0.6)]"
           style={{
             left: Math.min(Math.max(0, x(hover) - 104), sirina - 208),
             top: Math.max(0, y(Math.max(h.aktivno, h.otkazano)) - 112),

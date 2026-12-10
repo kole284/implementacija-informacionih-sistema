@@ -88,8 +88,8 @@ function Zakazivanje() {
               <button type="button" disabled={i > korak && !moze.slice(0, i).every(Boolean)}
                 onClick={() => setKorak(i)}
                 className={`flex items-center gap-2 disabled:cursor-not-allowed ${i === korak ? 'font-bold text-ink' : 'text-muted hover:text-ink disabled:hover:text-muted'}`}>
-                <span className={`grid size-7 place-items-center rounded-full text-sm ${i === korak ? 'bg-lagoon text-white'
-                  : i < korak ? 'bg-lagoon-soft text-lagoon' : 'border border-line'}`}>{i + 1}</span>
+                <span className={`grid size-7 place-items-center rounded-full text-sm ${i === korak ? 'bg-accent-fill text-white'
+                  : i < korak ? 'bg-accent-soft text-accent' : 'border border-line'}`}>{i + 1}</span>
                 {k}
               </button>
             </li>
@@ -128,7 +128,7 @@ function Zakazivanje() {
                   {[{ id: null, naziv: 'Plaćam sam', procenatPokrica: 0 }, ...osiguranja].map((o) => (
                     <label key={o.id ?? 'ne'} className="flex cursor-pointer items-center gap-3">
                       <input type="radio" name="osiguranje" checked={osiguranjeId === o.id}
-                        onChange={() => setOsiguranjeId(o.id)} className="size-4 accent-[var(--color-lagoon)]" />
+                        onChange={() => setOsiguranjeId(o.id)} className="size-4 accent-[var(--color-accent)]" />
                       <span>{o.naziv}</span>
                       {o.id && <span className="text-sm text-muted">pokriva {o.procenatPokrica}%</span>}
                     </label>
@@ -163,12 +163,12 @@ function Zakazivanje() {
           )}
           {korak < 2 ? (
             <button type="button" disabled={!moze[korak]} onClick={() => setKorak(korak + 1)}
-              className="rounded-md bg-lagoon px-5 py-2.5 font-bold text-white hover:bg-ink disabled:bg-line disabled:text-muted">
+              className="rounded-md bg-accent-fill px-5 py-2.5 font-bold text-white hover:bg-accent-press disabled:bg-line disabled:text-muted">
               Dalje
             </button>
           ) : (
             <button type="button" disabled={!moze[2] || salje} onClick={posalji}
-              className="rounded-md bg-lagoon px-5 py-2.5 font-bold text-white hover:bg-ink disabled:opacity-50">
+              className="rounded-md bg-accent-fill px-5 py-2.5 font-bold text-white hover:bg-accent-press disabled:opacity-50">
               {salje ? 'Šaljem…' : 'Zakaži paket'}
             </button>
           )}
@@ -187,7 +187,7 @@ function Zakazivanje() {
           <dl className="mt-5 space-y-1 border-t border-line pt-4 tabular-nums">
             <div className="flex justify-between"><dt>Usluge</dt><dd>{rsd(osnovica)}</dd></div>
             {osiguranje && (
-              <div className="flex justify-between text-lagoon"><dt>{osiguranje.naziv} (−{osiguranje.procenatPokrica}%)</dt><dd>−{rsd(popust)}</dd></div>
+              <div className="flex justify-between text-ok"><dt>{osiguranje.naziv} (−{osiguranje.procenatPokrica}%)</dt><dd>−{rsd(popust)}</dd></div>
             )}
             <div className="flex justify-between pt-1 text-lg font-bold"><dt>Okvirno</dt><dd>{rsd(osnovica - popust)}</dd></div>
             <p className="pt-1 text-sm text-muted">Promo-popust i iznos u valuti dobijate u potvrdi.</p>

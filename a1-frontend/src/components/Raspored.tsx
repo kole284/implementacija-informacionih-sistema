@@ -36,7 +36,7 @@ export function Raspored({ stavke, ukloni, prazno }: {
                     )}
                     <div className="grid grid-cols-[3.5rem_1fr_auto] items-start gap-x-3">
                       <span className="pt-0.5 text-right font-display text-lg font-bold tabular-nums">{sat(s.pocetak)}</span>
-                      <div className="border-l-4 border-lagoon pl-3">
+                      <div className="border-l-4 border-accent pl-3">
                         <p className="font-bold leading-snug">{s.usluga}</p>
                         <p className="text-sm text-muted">{s.lekar} · do {sat(s.kraj)}</p>
                       </div>

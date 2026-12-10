@@ -2,8 +2,8 @@ import type { StatusSifarnika, StatusZakazivanja } from '../api/modeli'
 
 const izgled: Record<string, { tekst: string; klasa: string }> = {
   UObradi: { tekst: 'U obradi', klasa: 'bg-amber-soft text-amber' },
-  Aktivan: { tekst: 'Aktivan', klasa: 'bg-lagoon-soft text-lagoon' },
-  Aktivno: { tekst: 'Potvrđeno', klasa: 'bg-lagoon-soft text-lagoon' },
+  Aktivan: { tekst: 'Aktivan', klasa: 'bg-ok-soft text-ok' },
+  Aktivno: { tekst: 'Potvrđeno', klasa: 'bg-ok-soft text-ok' },
   Pasivan: { tekst: 'Pasivan', klasa: 'bg-line/60 text-muted' },
   Otkazano: { tekst: 'Otkazano', klasa: 'bg-line/60 text-muted' },
   Odbijeno: { tekst: 'Odbijeno', klasa: 'bg-danger/10 text-danger' },

@@ -44,7 +44,7 @@ function SifarnikStrana() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-3xl font-bold">{s.naziv}</h2>
         <button onClick={() => setIzbor('novi')}
-          className="rounded-md bg-lagoon px-4 py-2 font-bold text-white hover:bg-ink">
+          className="rounded-md bg-accent-fill px-4 py-2 font-bold text-white hover:bg-accent-press">
           Dodaj {s.jednina}
         </button>
       </div>
@@ -55,7 +55,7 @@ function SifarnikStrana() {
           return (
             <button key={f.v} role="tab" aria-selected={aktivan}
               onClick={() => navigate({ search: f.v === 'sve' ? {} : { status: f.v } })}
-              className={`-mb-px border-b-2 px-3 py-2 ${aktivan ? 'border-lagoon font-bold text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
+              className={`-mb-px border-b-2 px-3 py-2 ${aktivan ? 'border-accent font-bold text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
               {f.tekst}
             </button>
           )
@@ -81,7 +81,7 @@ function SifarnikStrana() {
                   const otvoren = izbor !== null && izbor !== 'novi' && izbor.id === x.id
                   return (
                     <tr key={x.id} onClick={() => setIzbor(x)}
-                      className={`cursor-pointer border-b border-line last:border-0 ${otvoren ? 'bg-lagoon-soft/60' : 'hover:bg-mist'}`}>
+                      className={`cursor-pointer border-b border-line last:border-0 ${otvoren ? 'bg-accent-soft/60' : 'hover:bg-mist'}`}>
                       {s.kolone.map((k, i) => (
                         <td key={k.naslov} className={`px-4 py-2.5 ${k.desno ? 'text-right tabular-nums' : ''}`}>
                           {i === 0 ? (
@@ -164,15 +164,15 @@ function Panel({ kljuc, objekat, zatvori, sacuvano }: {
         ))}
 
         {greska && <p role="alert" className="rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-danger">{greska.message}</p>}
-        {poruka && <p role="status" className="rounded-md border border-lagoon/30 bg-lagoon-soft px-3 py-2 text-lagoon">{poruka}</p>}
+        {poruka && <p role="status" className="rounded-md border border-ok/30 bg-ok-soft px-3 py-2 text-ok">{poruka}</p>}
 
         <div className="flex flex-wrap gap-2 pt-1">
-          <button disabled={radi} className="rounded-md bg-lagoon px-4 py-2 font-bold text-white hover:bg-ink disabled:opacity-50">
+          <button disabled={radi} className="rounded-md bg-accent-fill px-4 py-2 font-bold text-white hover:bg-accent-press disabled:opacity-50">
             {objekat ? 'Sačuvaj izmene' : 'Dodaj'}
           </button>
           {objekat && objekat.status !== 'Aktivan' && (
             <button type="button" disabled={radi} onClick={() => izvrsi(() => s.api.aktiviraj(objekat.id), 'Zapis je aktiviran.')}
-              className="rounded-md border border-lagoon px-4 py-2 font-bold text-lagoon hover:bg-lagoon-soft disabled:opacity-50">
+              className="rounded-md border border-accent px-4 py-2 font-bold text-accent hover:bg-accent-soft disabled:opacity-50">
               Aktiviraj
             </button>
           )}
@@ -215,7 +215,7 @@ function PoljeForme({ polje, vrednost, greska, promeni }: {
               const izabrani = (vrednost as number[] | undefined) ?? []
               const ukljucen = izabrani.includes(o.id)
               return (
-                <label key={o.id} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${ukljucen ? 'border-lagoon bg-lagoon-soft text-lagoon' : 'border-line text-muted'}`}>
+                <label key={o.id} className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${ukljucen ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted'}`}>
                   <input type="checkbox" className="sr-only" checked={ukljucen}
                     onChange={() => promeni(ukljucen ? izabrani.filter((x) => x !== o.id) : [...izabrani, o.id])} />
                   {o.naziv}

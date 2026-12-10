@@ -12,7 +12,7 @@ function AdminLayout() {
           {Object.entries(sifarnici).map(([kljuc, s]) => (
             <Link key={kljuc} to="/admin/$sifarnik" params={{ sifarnik: kljuc }}
               className="rounded-md px-3 py-2 text-muted hover:bg-paper hover:text-ink"
-              activeProps={{ className: 'rounded-md px-3 py-2 bg-paper text-ink font-bold shadow-[inset_3px_0_0_var(--color-lagoon)]' }}>
+              activeProps={{ className: 'rounded-md px-3 py-2 bg-paper text-ink font-bold shadow-[inset_3px_0_0_var(--color-accent)]' }}>
               {s.naziv}
             </Link>
           ))}

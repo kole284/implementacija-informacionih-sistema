@@ -59,7 +59,7 @@ export function IzborStavki({ usluge, izabrane, promeni, pocetniDatum }: {
               <button key={u.id} type="button" aria-pressed={uslugaId === u.id}
                 onClick={() => setUslugaId(uslugaId === u.id ? null : u.id)}
                 className={`rounded-md border px-3 py-2 text-left ${uslugaId === u.id
-                  ? 'border-lagoon bg-lagoon-soft' : 'border-line bg-paper hover:border-ink'}`}>
+                  ? 'border-accent bg-accent-soft' : 'border-line bg-paper hover:border-ink'}`}>
                 <span className="block font-bold">{u.naziv}</span>
                 <span className="text-sm text-muted">{u.trajanjeMin} min · {rsd(u.cenaRsd)}</span>
               </button>
@@ -107,7 +107,7 @@ function SlobodniTermini({ usluga, datum, izabrane, izaberi }: {
             <button key={l.lekarId} type="button" role="radio" aria-checked={l.lekarId === lekar.lekarId}
               onClick={() => setLekarId(l.lekarId)}
               className={`rounded-full border px-3 py-1 text-sm ${l.lekarId === lekar.lekarId
-                ? 'border-ink bg-ink text-white' : 'border-line text-muted hover:text-ink'}`}>
+                ? 'border-ink bg-ink text-mist' : 'border-line text-muted hover:text-ink'}`}>
               {l.lekar}
             </button>
           ))}
@@ -123,7 +123,7 @@ function SlobodniTermini({ usluga, datum, izabrane, izaberi }: {
                 uslugaId: usluga.id, usluga: usluga.naziv, cenaRsd: usluga.cenaRsd,
                 lekarId: lekar.lekarId, lekar: lekar.lekar, pocetak: t.pocetak, kraj: t.kraj,
               })}
-              className="rounded border border-line py-1.5 tabular-nums hover:border-lagoon hover:bg-lagoon-soft">
+              className="rounded border border-line py-1.5 tabular-nums hover:border-accent hover:bg-accent-soft">
               {sat(t.pocetak)}
             </button>
           ))}

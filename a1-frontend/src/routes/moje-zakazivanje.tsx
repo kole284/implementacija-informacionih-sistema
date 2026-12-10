@@ -46,7 +46,7 @@ function MojeZakazivanje() {
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
               className="w-64 rounded-md border border-line bg-paper px-3 py-2" />
           </label>
-          <button className="rounded-md bg-lagoon px-5 py-2 font-bold text-white hover:bg-ink">Prikaži</button>
+          <button className="rounded-md bg-accent-fill px-5 py-2 font-bold text-white hover:bg-accent-press">Prikaži</button>
         </form>
       )}
       {pretraga.kod && pretraga.email && (
@@ -109,7 +109,7 @@ function Detalji({ kod, email, novo }: { kod: string; email: string; novo: boole
           z.mozeSeMenjati ? (
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button onClick={() => setRezim('izmena')}
-                className="rounded-md border border-lagoon px-4 py-2 font-bold text-lagoon hover:bg-lagoon-soft">Promeni termine</button>
+                className="rounded-md border border-accent px-4 py-2 font-bold text-accent hover:bg-accent-soft">Promeni termine</button>
               <button onClick={() => setRezim('otkazivanje')}
                 className="rounded-md border border-line px-4 py-2 text-muted hover:border-danger hover:text-danger">Otkaži zakazivanje</button>
               {z.rokZaIzmenu && (
@@ -128,10 +128,10 @@ function Detalji({ kod, email, novo }: { kod: string; email: string; novo: boole
           <dl className="mt-3 space-y-1 border-t border-line pt-4 tabular-nums">
             <div className="flex justify-between"><dt>Usluge</dt><dd>{rsd(z.obracun.osnovicaRsd)}</dd></div>
             {z.obracun.popustOsiguranjeRsd > 0 && (
-              <div className="flex justify-between text-lagoon"><dt>{z.osiguravajucaKuca}</dt><dd>−{rsd(z.obracun.popustOsiguranjeRsd)}</dd></div>
+              <div className="flex justify-between text-ok"><dt>{z.osiguravajucaKuca}</dt><dd>−{rsd(z.obracun.popustOsiguranjeRsd)}</dd></div>
             )}
             {z.obracun.popustPromoRsd > 0 && (
-              <div className="flex justify-between text-lagoon"><dt>Promo-kod {z.iskorisceniPromoKod}</dt><dd>−{rsd(z.obracun.popustPromoRsd)}</dd></div>
+              <div className="flex justify-between text-ok"><dt>Promo-kod {z.iskorisceniPromoKod}</dt><dd>−{rsd(z.obracun.popustPromoRsd)}</dd></div>
             )}
             <div className="flex justify-between pt-1 text-lg font-bold"><dt>Ukupno</dt><dd>{rsd(z.obracun.ukupnoRsd)}</dd></div>
             {z.obracun.valuta !== 'RSD' && (
@@ -142,7 +142,7 @@ function Detalji({ kod, email, novo }: { kod: string; email: string; novo: boole
             )}
           </dl>
           {z.generisaniPromoKod && (
-            <div className="mt-6 border-2 border-dashed border-lagoon p-4">
+            <div className="mt-6 border-2 border-dashed border-accent p-4">
               <p className="text-sm">Vaš kod za sledeće zakazivanje</p>
               <p className="font-display text-2xl font-bold tracking-wider">{z.generisaniPromoKod.kod}</p>
               <p className="text-sm text-muted">
@@ -170,7 +170,7 @@ function Poruka({ z, novo, email }: { z: Zakazivanje; novo: boolean; email: stri
       )
     case 'Aktivno':
       return (
-        <div role="status" className={`${okvir} border-lagoon/30 bg-lagoon-soft`}>
+        <div role="status" className={`${okvir} border-ok/30 bg-ok-soft`}>
           <p className="font-bold">{novo ? 'Paket je zakazan.' : 'Zakazivanje je potvrđeno.'}</p>
           <p className="text-sm">Sačuvajte kod rezervacije. Uz email {email} on vam treba za izmenu ili otkazivanje.</p>
         </div>
@@ -230,7 +230,7 @@ function Izmena({ z, email, gotovo }: { z: Zakazivanje; email: string; gotovo: (
         {greska && <p role="alert" className="mt-4 rounded-md border border-danger/30 bg-danger/5 px-3 py-2 text-danger">{greska}</p>}
         <div className="mt-5 flex gap-3">
           <button disabled={salje || stavke.length < MIN_STAVKI} onClick={sacuvaj}
-            className="rounded-md bg-lagoon px-4 py-2 font-bold text-white hover:bg-ink disabled:opacity-50">
+            className="rounded-md bg-accent-fill px-4 py-2 font-bold text-white hover:bg-accent-press disabled:opacity-50">
             {salje ? 'Čuvam…' : 'Sačuvaj promene'}
           </button>
           <button onClick={() => gotovo()} className="rounded-md border border-line px-4 py-2 hover:border-ink">Odustani</button>
@@ -259,7 +259,7 @@ function Otkazivanje({ kod, email, gotovo }: { kod: string; email: string; gotov
       {greska && <p role="alert" className="mt-3 text-danger">{greska}</p>}
       <div className="mt-4 flex gap-3">
         <button disabled={salje} onClick={otkazi}
-          className="rounded-md bg-danger px-4 py-2 font-bold text-white hover:bg-ink disabled:opacity-50">
+          className="rounded-md bg-danger px-4 py-2 font-bold text-mist hover:bg-ink disabled:opacity-50">
           {salje ? 'Otkazujem…' : 'Otkaži zakazivanje'}
         </button>
         <button onClick={() => gotovo()} className="rounded-md border border-line px-4 py-2 hover:border-ink">Zadrži termine</button>
