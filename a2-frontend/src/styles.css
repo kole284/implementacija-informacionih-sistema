@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+/* Paleta: hladna „ambulantna“ svetla pozadina, tamno-plavo mastilo,
+   zelena kao boja apoteke/potvrde, ćilibar za „u obradi“, crvena za odbijeno. */
+@theme {
+  --color-mist: #eef1ef;
+  --color-paper: #ffffff;
+  --color-ink: #142a33;
+  --color-muted: #5b6b70;
+  --color-line: #d5dcda;
+  --color-lagoon: #0f6e63;
+  --color-lagoon-soft: #dcece8;
+  --color-amber: #a8641a;
+  --color-amber-soft: #f6ead8;
+  --color-danger: #b42318;
+  --color-serija-aktivno: #008a78;
+  --color-serija-otkazano: #c9853a;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+html { background: var(--color-mist); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; letter-spacing: -0.015em; }
+
+:focus-visible { outline: 3px solid var(--color-lagoon); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Jedini animirani trenutak: stubić dana koji je upravo promenjen novim događajem iz A1 */
+@keyframes stub-nov {
+  0%, 60% { filter: brightness(1.25) drop-shadow(0 0 6px var(--color-serija-aktivno)); }
+  100% { filter: none; }
+}
+.stub-nov { animation: stub-nov 2.4s ease-out; }
