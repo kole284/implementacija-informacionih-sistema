@@ -47,3 +47,7 @@ input, select, textarea { border-color: var(--color-line-strong) !important; }
   100% { filter: none; }
 }
 .dan-nov { animation: dan-nov 2.4s ease-out; }
+
+/* Indikator „Uživo“: prsten se širi i bledi – jedini stalni pokret, znači da je veza (SSE) otvorena */
+.veza-puls { animation: veza-puls 2s ease-out infinite; }
+@keyframes veza-puls { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
