@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as MojeZakazivanjeRouteImport } from './routes/moje-zakazivanje'
+import { Route as PrijavaRouteImport } from './routes/prijava'
 import { Route as ZakazivanjeRouteImport } from './routes/zakazivanje'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminSifarnikRouteImport } from './routes/admin/$sifarnik'
@@ -29,6 +30,11 @@ const AdminRouteRoute = AdminRouteRouteImport.update({
 const MojeZakazivanjeRoute = MojeZakazivanjeRouteImport.update({
   id: '/moje-zakazivanje',
   path: '/moje-zakazivanje',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrijavaRoute = PrijavaRouteImport.update({
+  id: '/prijava',
+  path: '/prijava',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZakazivanjeRoute = ZakazivanjeRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/moje-zakazivanje': typeof MojeZakazivanjeRoute
+  '/prijava': typeof PrijavaRoute
   '/zakazivanje': typeof ZakazivanjeRoute
   '/admin/$sifarnik': typeof AdminSifarnikRoute
   '/admin/': typeof AdminIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/moje-zakazivanje': typeof MojeZakazivanjeRoute
+  '/prijava': typeof PrijavaRoute
   '/zakazivanje': typeof ZakazivanjeRoute
   '/admin/$sifarnik': typeof AdminSifarnikRoute
   '/admin': typeof AdminIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/moje-zakazivanje': typeof MojeZakazivanjeRoute
+  '/prijava': typeof PrijavaRoute
   '/zakazivanje': typeof ZakazivanjeRoute
   '/admin/$sifarnik': typeof AdminSifarnikRoute
   '/admin/': typeof AdminIndexRoute
@@ -77,16 +86,24 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/moje-zakazivanje'
+    | '/prijava'
     | '/zakazivanje'
     | '/admin/$sifarnik'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/moje-zakazivanje' | '/zakazivanje' | '/admin/$sifarnik' | '/admin'
+  to:
+    | '/'
+    | '/moje-zakazivanje'
+    | '/prijava'
+    | '/zakazivanje'
+    | '/admin/$sifarnik'
+    | '/admin'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/moje-zakazivanje'
+    | '/prijava'
     | '/zakazivanje'
     | '/admin/$sifarnik'
     | '/admin/'
@@ -96,6 +113,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   MojeZakazivanjeRoute: typeof MojeZakazivanjeRoute
+  PrijavaRoute: typeof PrijavaRoute
   ZakazivanjeRoute: typeof ZakazivanjeRoute
 }
 
@@ -120,6 +138,13 @@ declare module '@tanstack/react-router' {
       path: '/moje-zakazivanje'
       fullPath: '/moje-zakazivanje'
       preLoaderRoute: typeof MojeZakazivanjeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prijava': {
+      id: '/prijava'
+      path: '/prijava'
+      fullPath: '/prijava'
+      preLoaderRoute: typeof PrijavaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zakazivanje': {
@@ -164,6 +189,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRouteRoute: AdminRouteRouteWithChildren,
   MojeZakazivanjeRoute: MojeZakazivanjeRoute,
+  PrijavaRoute: PrijavaRoute,
   ZakazivanjeRoute: ZakazivanjeRoute,
 }
 export const routeTree = rootRouteImport

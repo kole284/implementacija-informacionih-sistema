@@ -1,6 +1,6 @@
 import { zahtev } from './klijent'
 import type {
-  PonudaUsluge, StatusSifarnika, TerminiLekara, ZahtevPrihvacen, Zakazivanje, ZakazivanjeZahtev, StavkaZahtev,
+  OsiguranjeDto, ValutaDto, PonudaUsluge, StatusSifarnika, TerminiLekara, ZahtevPrihvacen, Zakazivanje, ZakazivanjeZahtev, StavkaZahtev,
 } from './modeli'
 
 const json = (telo: unknown, method = 'POST'): RequestInit => ({ method, body: JSON.stringify(telo) })
@@ -21,6 +21,17 @@ export const ponuda = {
   usluge: () => zahtev<PonudaUsluge[]>('/ponuda/usluge'),
   termini: (uslugaId: number, datum: string) =>
     zahtev<TerminiLekara[]>(`/ponuda/termini?uslugaId=${uslugaId}&datum=${datum}`),
+  osiguranja: () => zahtev<OsiguranjeDto[]>('/ponuda/osiguranja'),
+  valute: () => zahtev<ValutaDto[]>('/ponuda/valute'),
+}
+
+export type Korisnik = { korisnickoIme: string; uloga: string }
+
+/** Prijava osoblja: sesija je HttpOnly kolačić, frontend ga nikad ne vidi – samo pita „ko sam“. */
+export const prijava = {
+  prijavi: (korisnickoIme: string, lozinka: string) => zahtev<Korisnik>('/prijava', json({ korisnickoIme, lozinka })),
+  ja: () => zahtev<Korisnik>('/prijava'),
+  odjavi: () => zahtev<void>('/prijava', { method: 'DELETE' }),
 }
 
 const kodUrl = (kod: string) => `/zakazivanja/${encodeURIComponent(kod)}`

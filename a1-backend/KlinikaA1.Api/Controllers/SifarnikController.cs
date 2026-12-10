@@ -1,6 +1,7 @@
 using FluentValidation;
 using KlinikaA1.Domain;
 using KlinikaA1.Services.Interfaces.Sifarnici;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikaA1.Api.Controllers;
@@ -14,8 +15,11 @@ namespace KlinikaA1.Api.Controllers;
 ///   POST   /api/{sifarnik}/{id}/aktiviraj   UObradi|Pasivan → Aktivan
 ///   POST   /api/{sifarnik}/{id}/pasiviraj   Aktivan → Pasivan
 /// Greške (404, 409, 422) pretvara GlobalniHandlerGresaka u ProblemDetails.
+/// Ceo šifarnik (i čitanje i izmene) je samo za prijavljenog administratora: bez kolačića 401.
+/// Pacijentu potrebni aktivni podaci idu preko javnog /api/ponuda.
 /// </summary>
 [ApiController]
+[Authorize(Roles = AdminNalog.Uloga)]
 public abstract class SifarnikController<TOdgovor, TZahtev>(
     ISifarnikServis<TOdgovor, TZahtev> servis,
     IValidator<TZahtev> validator) : ControllerBase

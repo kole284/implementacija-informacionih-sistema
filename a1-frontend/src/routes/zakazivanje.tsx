@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ApiGreska } from '../api/klijent'
-import { ponuda, sifarnik, zakazivanja } from '../api/servisi'
-import type { OsiguranjeDto, Pacijent, ValutaDto } from '../api/modeli'
+import { ponuda, zakazivanja } from '../api/servisi'
+import type { Pacijent } from '../api/modeli'
 import { IzborStavki, MAX_STAVKI, MIN_STAVKI, type Izabrana } from '../components/IzborStavki'
 import { Raspored } from '../components/Raspored'
 import { rsd } from '../vreme'
@@ -11,8 +11,8 @@ export const Route = createFileRoute('/zakazivanje')({
   loader: async () => {
     const [usluge, osiguranja, valute] = await Promise.all([
       ponuda.usluge(),
-      sifarnik<OsiguranjeDto, unknown>('osiguranja').sve('Aktivan'),
-      sifarnik<ValutaDto, unknown>('valute').sve('Aktivan'),
+      ponuda.osiguranja(),
+      ponuda.valute(),
     ])
     return { usluge, osiguranja, valute }
   },

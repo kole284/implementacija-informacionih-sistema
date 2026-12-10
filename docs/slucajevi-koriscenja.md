@@ -3,7 +3,7 @@
 Akteri:
 
 - **Pacijent**: neregistrovani korisnik. Autentifikacije nema, po zahtevu zadatka. Svom zakazivanju pristupa preko koda rezervacije i email adrese.
-- **Administrator**: održava šifarnike.
+- **Administrator**: član osoblja sa nalogom. Prijavljuje se korisničkim imenom i lozinkom (`POST /api/prijava`, HttpOnly kolačić sa ulogom Admin) i održava šifarnike.
 - **Worker A1**: sistemski akter. Obrađuje zahteve sa queue-a.
 - **Kurs NBS**: spoljni sistem koji daje srednji kurs.
 
@@ -14,7 +14,9 @@ Konvencija za greške u svim SK:
 - **400**: neispravan format. Poruka se prikazuje uz polje.
 - **404**: objekat ne postoji, ili se kod i email ne poklapaju.
 - **409**: neko je istovremeno izmenio isto zakazivanje (SK4).
+- **401**: šifarnik bez prijave, ili istekla sesija (SK6–SK9). Frontend vodi na stranu za prijavu.
 - **422**: prekršeno poslovno pravilo. Poruka se prikazuje iznad forme.
+- **429**: više od 5 pokušaja prijave u minuti sa iste IP adrese.
 
 ---
 
@@ -178,6 +180,7 @@ Važi za svih šest šifarnika:
 | Valuta | `/api/valute` | kod (ISO 4217) je jedinstven; bazna valuta RSD se ne može menjati ni pasivizirati |
 
 **Akter:** Administrator  
+**Preduslov:** administrator je prijavljen. Bez prijave svi `/api/{sifarnik}` endpointi (i čitanje i izmene) vraćaju 401, a `/admin` u frontendu vodi na `/prijava`. Pacijentu potrebni aktivni podaci (osiguranja, valute) idu preko javnog `/api/ponuda`.  
 **Stanja:** `UObradi → Aktivan ⇄ Pasivan`. Dijagram je u [model-a1.md](model-a1.md#dijagram-prelaza-stanja--šifarnici-zajednički-za-svih-6).
 
 ### SK6 – Kreiranje objekta šifarnika (Create)

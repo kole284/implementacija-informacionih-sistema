@@ -64,7 +64,7 @@ API A1 ima interaktivnu dokumentaciju (Scalar) na <http://localhost:5152/scalar>
 3. **Read:** „Moje zakazivanje“ se otvara preko koda i email adrese. Dok je status *U obradi*, stranica sama proverava ishod. Potvrđeno zakazivanje ima QR kod koji vodi na ovu stranicu.
 4. **Update / Cancel:** dozvoljeni najkasnije 24 h pre prve stavke. Otkazivanje poništava promo-kod generisan uz to zakazivanje.
 5. **A2:** portal se osveži sam, preko SSE, u roku od nekoliko sekundi posle Create, Update i Cancel u A1.
-6. **Šifarnici:** „Administracija“ nudi CRU i promenu statusa (*U obradi* → *Aktivan* ↔ *Pasivan*) za Lekar, Raspored rada, Cenovnik usluga, Osiguravajuća kuća, Valuta i Usluga.
+6. **Šifarnici:** „Administracija“ traži prijavu (razvojni nalog `admin` / `vracar-admin-2026`). Zatim nudi CRU i promenu statusa (*U obradi* → *Aktivan* ↔ *Pasivan*) za Lekar, Raspored rada, Cenovnik usluga, Osiguravajuća kuća, Valuta i Usluga.
 
 Korisno za demonstraciju asinhronosti: ugasi A2 backend, napravi zakazivanje u A1, pa ponovo pokreni A2. Consumer group nastavlja od poslednjeg nepotvrđenog događaja, pa nijedan događaj se ne gubi.
 
@@ -88,3 +88,11 @@ docs/         modeli podataka A1 i A2, slučajevi korišćenja, UML dijagrami (d
 ## Napomena o konfiguraciji
 
 Lozinka `iis_dev_pass` u `docker-compose.yml` i `appsettings.json` važi samo za lokalne razvojne kontejnere.
+
+Administratorski nalog je u sekciji `Admin` konfiguracije. Lozinka se čuva samo kao heš (ASP.NET `PasswordHasher`, PBKDF2). Razvojni heš je u `appsettings.Development.json`. U `appsettings.json` je heš prazan, pa je bez podešavanja prijava zatvorena. Novi heš se dobija ovako:
+
+```bash
+dotnet run --project a1-backend/KlinikaA1.Api -- --hes-lozinke "nova lozinka"
+```
+
+U produkciji se heš zadaje promenljivom okruženja `Admin__LozinkaHes`, a ne u fajlu.

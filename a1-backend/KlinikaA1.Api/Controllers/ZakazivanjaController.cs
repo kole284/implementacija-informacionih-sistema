@@ -1,4 +1,6 @@
 using FluentValidation;
+using KlinikaA1.Domain;
+using KlinikaA1.Services.Interfaces.Sifarnici;
 using KlinikaA1.Services.Interfaces.Zakazivanja;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,6 +19,15 @@ public class PonudaController(IZakazivanjeServis servis) : ControllerBase
     [HttpGet("termini")]
     public Task<List<SlobodniTerminiLekaraDto>> Termini([FromQuery] long uslugaId, [FromQuery] DateOnly datum) =>
         servis.SlobodniTermini(uslugaId, datum);
+
+    /// <summary>Aktivne osiguravajuće kuće – za izbor osiguranja u čarobnjaku (šifarnik sam je samo za admina).</summary>
+    [HttpGet("osiguranja")]
+    public Task<List<OsiguravajucaKucaDto>> Osiguranja([FromServices] IOsiguravajucaKucaServis s) =>
+        s.VratiSve(StatusSifarnika.Aktivan);
+
+    /// <summary>Aktivne valute plaćanja.</summary>
+    [HttpGet("valute")]
+    public Task<List<ValutaDto>> Valute([FromServices] IValutaServis s) => s.VratiSve(StatusSifarnika.Aktivan);
 }
 
 /// <summary>Zakazivanje custom paketa: Create (asinhrono), Read, Update, Cancel – pristup kodom + email-om.</summary>
