@@ -283,3 +283,25 @@ erDiagram
 | `cenovnik:vazeci`                      | stavke važećeg cenovnika        | izmena cenovnika                        |
 | `termini:{lekarId}:{datum}`            | slobodni termini (kratak TTL)   | novo/izmenjeno/otkazano zakazivanje tog lekara tog dana |
 | `kurs:{valuta}:{datum}`                | srednji kurs                    | TTL do kraja dana (kurs se menja dnevno)|
+
+## 8. UML dijagrami (draw.io)
+
+Izvorni `.drawio` fajlovi se otvaraju u draw.io (desktop ili app.diagrams.net); PNG je izvoz za dokumentaciju.
+
+### Dijagram klasa – šifarnici
+
+![Dijagram klasa: šifarnici](dijagrami/klase-sifarnici.png)
+
+Izvor: [klase-sifarnici.drawio](dijagrami/klase-sifarnici.drawio)
+
+### Dijagram klasa – zakazivanje custom paketa
+
+![Dijagram klasa: zakazivanje](dijagrami/klase-zakazivanje.png)
+
+Izvor: [klase-zakazivanje.drawio](dijagrami/klase-zakazivanje.drawio)
+
+### Dijagram sekvenci – asinhrono kreiranje (SK Create)
+
+![Dijagram sekvenci: kreiranje](dijagrami/sekvenca-kreiranje.png)
+
+Izvor: [sekvenca-kreiranje.drawio](dijagrami/sekvenca-kreiranje.drawio)
