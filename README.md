@@ -66,7 +66,7 @@ Pri prvom pokretanju na praznoj bazi oba backenda u logu ispišu `fail: … Fail
 3. **Read:** „Moje zakazivanje“ se otvara preko koda i email adrese. Dok je status *U obradi*, stranica sama proverava ishod. Potvrđeno zakazivanje ima QR kod koji vodi na ovu stranicu.
 4. **Update / Cancel:** dozvoljeni najkasnije 24 h pre prve stavke. Otkazivanje poništava promo-kod generisan uz to zakazivanje.
 5. **A2:** portal se osveži sam, preko SSE, u roku od nekoliko sekundi posle Create, Update i Cancel u A1.
-6. **Šifarnici:** „Administracija“ traži prijavu (razvojni nalog `admin` / `vracar-admin-2026`). Zatim nudi CRU i promenu statusa (*U obradi* → *Aktivan* ↔ *Pasivan*) za Lekar, Raspored rada, Cenovnik usluga, Osiguravajuća kuća, Valuta i Usluga.
+6. **Šifarnici:** „Administracija“ traži prijavu (razvojni nalog `admin` / `admin`). Zatim nudi CRU i promenu statusa (*U obradi* → *Aktivan* ↔ *Pasivan*) za Lekar, Raspored rada, Cenovnik usluga, Osiguravajuća kuća, Valuta i Usluga.
 
 Korisno za demonstraciju asinhronosti: ugasi A2 backend, napravi zakazivanje u A1, pa ponovo pokreni A2. Consumer group nastavlja od poslednjeg nepotvrđenog događaja, pa nijedan događaj se ne gubi.
 

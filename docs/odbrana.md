@@ -25,7 +25,7 @@ Pre odbrane: `docker compose up -d`, oba backenda, oba frontenda. Otvori četiri
 | 7 | Izmena: promeniš jedan termin | Novi obračun | „Update je sinhron, isti validator kao kod Create.“ |
 | 8 | Otkazivanje | Status Otkazano, A2 crvena linija raste | „Generisani promo-kod postaje nevažeći.“ |
 | 9 | Zakažeš paket sa samo 1 uslugom ili termin sutra pre podne (manje od 24 h) | Status **Odbijeno** sa razlogom | „Pravila proverava worker; odbijeno zakazivanje se čuva radi istorije.“ |
-| 10 | `/admin` → preusmerava na prijavu → `admin` / `vracar-admin-2026` | Šifarnici, pasivizacija | „Šifarnici traže ulogu Admin, a kolačić je HttpOnly.“ |
+| 10 | `/admin` → preusmerava na prijavu → `admin` / `admin` | Šifarnici, pasivizacija | „Šifarnici traže ulogu Admin, a kolačić je HttpOnly.“ |
 
 Rezervni korak, ako ostane vremena: u Redis CLI pokaži stream-ove.
 
