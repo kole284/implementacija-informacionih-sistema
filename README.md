@@ -55,6 +55,8 @@ Svaka komanda ide u svom terminalu, iz korena repozitorijuma.
 
 API A1 ima interaktivnu dokumentaciju (Scalar) na <http://localhost:5152/scalar>.
 
+Pri prvom pokretanju na praznoj bazi oba backenda u logu ispišu `fail: … Failed executing DbCommand` za upit nad `__EFMigrationsHistory`. To je očekivano: EF Core prvo proverava istoriju migracija, koja još ne postoji, pa je napravi i primeni migracije.
+
 ## Demo za odbranu
 
 1. **Search:** na <http://localhost:3000> se vide samo aktivne usluge i slobodni termini.
